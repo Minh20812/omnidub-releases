@@ -6,7 +6,7 @@
     <a href="README.vi.md">🇻🇳 Đọc bản Tiếng Việt</a> •
     <a href="https://chromewebstore.google.com/detail/omnidub-ai-subtitle-dubbi/ggemhdpamclclgfenglmbejnohlngilo">🌐 Chrome Web Store</a> •
     <a href="https://t.me/+3e-INRDop3djMWQ9">💬 Telegram Community</a> •
-    <a href="https://www.youtube.com/watch?v=Uc8qBQjONvU">📺 Video Tutorial</a>
+    <a href="https://www.youtube.com/watch?v=GrEy9yMqWEQ">📺 Video Tutorial</a>
   </p>
 </div>
 
