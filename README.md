@@ -14,12 +14,16 @@
 
 ## 🚀 Overview & Highlights
 
-**OmniDub** transforms foreign-language videos into natural, real-time dubbed audio. Whether you are watching YouTube, taking online courses on Scrimba, browsing any video website, or streaming on Android TV, OmniDub provides seamless subtitle translation and AI voice narration.
+**OmniDub** (`v2.5.2`) transforms foreign-language videos into natural, real-time dubbed audio. Whether you are watching YouTube, Netflix, Bilibili, iQIYI, Udemy, Coursera, Scrimba, browsing any generic video site, or streaming on Android TV, OmniDub delivers seamless subtitle capture, translation, and AI voice narration.
 
-* **Multi-Platform Ecosystem:** Available for Desktop Browsers (Chrome/Edge), Mobile Browsers, Scrimba, Android Smartphones, and Android TV Boxes.
-* **Live STT (Speech-to-Text) Dubbing:** Dub *any* video website in real time—even without existing subtitles—powered by Bing Translate LLM and cloud tunnel servers.
-* **Flexible TTS Engines:** Choose from zero-setup **Browser Natural Voices**, cloud-based **Microsoft Edge TTS**, or lifelike AI models (**VieNeu / OmniVoice / Piper**).
-* **Smart Audio Ducking:** Automatically lowers background video volume while AI narration speaks (available on Android/TV App & Extension).
+* **Multi-Platform Ecosystem:** Available for Desktop Browsers (Chrome/Edge/Brave), Mobile Browsers, Scrimba, Android Smartphones, and Android TV Boxes.
+* **Hybrid Real-Time Translation (Tele Build):**
+  * Uses **Gemini** (default), **Bing LLM**, or **ChatGPT** in a rolling background window paired with an instant **Google GTX** primer so playback starts immediately with multi-tier fallback protection.
+  * Store/Mobile builds use **Google GTX** cleanly alongside an **AI Prompt Studio** (`subtitle_translator.html`) for manual AI prompt workflows.
+* **Smart Subtitle Cleanup & Optimization:** Auto-detects VTT/SRT/timedtext/encrypted tracks, filters brackets/music/speaker labels and podcast fillers (`uh`, `um`, `you know`...), merges broken captions into complete sentences, and enables **Auto Translate** by default.
+* **Live STT Mode (No Subtitles Required):** Real-time speech-to-text dubbing for *any* video website—even streams without subtitles—powered by **Whisper + Silero VAD** over Cloudflare Tunnel and batch TTS prefetching.
+* **Flexible TTS Engines:** Zero-setup **Browser Natural Voices**, cloud-based **Microsoft Edge TTS**, offline **ONNX TTS**, or lifelike AI voices (**VieNeu v3 Turbo** with `/tts-batch` & full SRT-to-Audio export).
+* **Smart Playback Sync & Ducking:** Automatically lowers background video volume while narration plays and smoothly pauses/resumes if a seek target is still buffering.
 
 ---
 
@@ -31,7 +35,7 @@
 | Edition | Platform / Target | Download / Link |
 | :--- | :--- | :--- |
 | **OmniDub (Official Store)** | Chrome, Edge, Brave (Desktop) | [Chrome Web Store](https://chromewebstore.google.com/detail/omnidub-ai-subtitle-dubbi/ggemhdpamclclgfenglmbejnohlngilo) |
-| **OmniDub Latest (Dev/Beta)** | Desktop & Laptop (Latest builds) | [Telegram Release](https://t.me/c/3640482632/1/4953) / [GitHub Releases](../../releases) |
+| **OmniDub Latest (Dev/Beta — Tele)** | Desktop & Laptop (Gemini/Bing/ChatGPT + Live STT) | [Telegram Release](https://t.me/c/3640482632/1/4953) / [GitHub Releases](../../releases) |
 | **OmniDub for Scrimba** | Optimized for Scrimba interactive courses | [Telegram Release](https://t.me/c/3640482632/1/32) |
 | **OmniDub Mobile** | Mobile Browsers (Kiwi, Mises, Edge Mobile) | [Telegram Release](https://t.me/c/3640482632/1/839?single) |
 | **Audio Recorder (Add-on)** | Custom-built audio capture utility | [Telegram Release](https://t.me/c/3640482632/1/233) |
@@ -39,30 +43,46 @@
 ### 2. Android Mobile & TV Box App
 * **Android Mobile APK:** [Download via MediaFire](https://www.mediafire.com/file/x82y1su1abgosjn/omnidub.apk/file) (or check [GitHub Releases](../../releases))
 * **Android TV Box (Downloader by AFTVnews):** Enter code **`9349743`**
-* **Phone Remote Control:** Connect your phone and TV Box to the same Wi-Fi network ➔ Open **Settings** on TV ➔ **Login to TV** to cast/control playback. *(DM admin on Telegram for test access code).*
+* **Phone Remote Control:** Connect your phone and TV Box to the same Wi-Fi network ➔ Open **Settings** on TV ➔ **Login to TV** to cast/control playback. *(DM admin on Telegram for a test access code).*
 
 ---
 
 ## ⚡ Quick Start Guide
 
-### Subtitle Dubbing (YouTube & Supported Sites)
-1. Open any video and click the **OmniDub Floating Button** (bottom-right corner) or open the extension popup to load detected subtitles.
-2. Click **Optimize** to configure translation (Bing Translate LLM) and playback settings.
-3. Click **Apply Now** to start real-time dubbing.
+### Subtitle Dubbing (YouTube & Supported Video Sites)
+1. Open any video and click the **OmniDub Floating Button** (bottom-right corner) or enable **Auto-Optimize** in the extension popup.
+2. *(Optional)* Click **Optimize** to adjust target language, toggle **Auto Translate**, or expand **Cleanup & Merging**.
+3. Click **Apply Now** — playback starts immediately while rolling background translation buffers ahead.
+4. *(Tele Edition)* Switch translation engine anytime under **Settings → Translation Engine** (`Gemini (Default)`, `Bing LLM`, or `ChatGPT`).
 
-### Live STT Mode (Dub Any Video Website)
-1. Open the extension and switch to the **LIVE** tab.
+### Live STT Mode (Dub Any Video Website Without Subtitles — Tele Build)
+1. Open the extension popup and switch to the **LIVE** tab.
 2. Select your **Target Language**.
-3. Launch the **Google Colab Server** to generate a tunnel URL.
+3. Launch the **Google Colab Server** (Whisper STT + VieNeu TTS) to generate a Cloudflare Tunnel URL.
 4. Paste the tunnel link back into OmniDub ➔ Click **Check** ➔ Choose a **Voice** ➔ Click **START**.
 
 ---
 
-## 📚 Detailed Documentation
+## 🛠️ Build & Developer Setup
 
-* 🎙️ **[Voice TTS Engines Setup (`docs/tts-engines.md`)](docs/tts-engines.md)** — Step-by-step setup for Chrome/Edge Natural Voices, MS TTS (`@omnidubttsbot`), and AI Servers (VieNeu / OmniVoice / Piper).
-* 📺 **[Live STT & Android/TV App Guide (`docs/live-stt-tv-app.md`)](docs/live-stt-tv-app.md)** — Detailed setup for Colab GPU servers, YouTube 1-second share, and TV Box pairing.
-* ❓ **[FAQ & Troubleshooting (`docs/faq.md`)](docs/faq.md)** — Solutions for missing audio, unsupported websites, and token renewals.
+Built with **Vite** and **CRXJS**, producing three isolated MV3 distribution channels from a single codebase:
+
+```bash
+npm install
+
+# Build specific channels
+npm run build:store    # -> dist/        (Chrome Web Store: GTX + Browser/Edge/ONNX TTS)
+npm run build:tele     # -> dist-tele/   (Full Tele: Gemini/Bing/ChatGPT + Live STT + Server TTS)
+npm run build:mobile   # -> dist-mobile/ (Mobile browser Shadow-DOM panel)
+
+# Build all channels & run verification suite (113 unit + isolation checks)
+npm run test:all
+```
+
+### Load Unpacked in Chrome / Edge
+1. Open `chrome://extensions/` (or `edge://extensions/`).
+2. Enable **Developer mode** (top-right).
+3. Click **Load unpacked** and select `dist-tele/` (for the full Tele edition) or `dist/` (for the Store edition).
 
 ---
 
